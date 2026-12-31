@@ -22,6 +22,9 @@
     --accent-purple-glow: rgba(139, 92, 246, 0.2);
     --accent-red: #ef4444;
     --accent-red-glow: rgba(239, 68, 68, 0.3);
+    --accent-primary: var(--accent-green);
+    --accent-secondary: var(--accent-cyan);
+    --bg-elevated: var(--bg-card-hover);
     --accent-orange: #f59e0b;
     --accent-orange-glow: rgba(245, 158, 11, 0.3);
     --accent-cyan: #06b6d4;
