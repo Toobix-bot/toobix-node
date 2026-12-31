@@ -1,5 +1,8 @@
 const API_BASE = localStorage.getItem('toobix-api-base') || 'http://localhost:8000';
 const TOKEN_KEY = 'toobix-api-token';
+// Auf der öffentlichen Webseite nie von selbst Geräte der Besucher ansprechen.
+const USES_LOCAL_NODE = Boolean(localStorage.getItem('toobix-api-base'))
+    || ['localhost', '127.0.0.1', '[::1]', ''].includes(window.location.hostname);
 let tokenPromptOpen = false;
 
 function getApiToken() {
@@ -59,9 +62,15 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollEffects();
     initNavHighlight();
     initForm();
-    refreshAll();
     fetchChronicle();
-    window.setInterval(refreshAll, 30000);
+    if (USES_LOCAL_NODE) {
+        refreshAll();
+        window.setInterval(refreshAll, 30000);
+    } else {
+        const text = document.querySelector('.status-text');
+        if (text) text.textContent = 'Öffentliche Ansicht';
+        document.querySelector('.status-dot')?.remove();
+    }
 });
 
 let rawChronicleData = [];
